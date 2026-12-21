@@ -387,11 +387,15 @@ public final class SubtypeLocaleUtils {
             // The first subtype that is specified to be built here for each locale will be
             // considered the default.
             switch (mLocale) {
-                case LOCALE_AFRIKAANS:
-                case LOCALE_AZERBAIJANI_AZERBAIJAN:
                 case LOCALE_ENGLISH_INDIA:
                 case LOCALE_ENGLISH_GREAT_BRITAIN:
                 case LOCALE_ENGLISH_UNITED_STATES:
+                    addLayout(LAYOUT_AZERTY);
+                    addLayout(LAYOUT_QWERTY);
+                    addGenericLayouts();
+                    break;
+                case LOCALE_AFRIKAANS:
+                case LOCALE_AZERBAIJANI_AZERBAIJAN:
                 case LOCALE_INDONESIAN_1:
                 case LOCALE_INDONESIAN_2:
                 case LOCALE_ICELANDIC:
