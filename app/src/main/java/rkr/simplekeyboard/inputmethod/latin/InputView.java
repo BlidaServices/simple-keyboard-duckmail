@@ -19,9 +19,9 @@ package rkr.simplekeyboard.inputmethod.latin;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-public final class InputView extends FrameLayout {
+public final class InputView extends LinearLayout {
     public InputView(final Context context, final AttributeSet attrs) {
         super(context, attrs, 0);
     }
