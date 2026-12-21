@@ -941,4 +941,30 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         }
     }
 
+
+    public void setupToolbar(final View inputView) {
+        final View toolbar = inputView.findViewById(R.id.keyboard_toolbar);
+        if (toolbar == null) return;
+        final int[] ids = new int[] {R.id.toolbar_select_all, R.id.toolbar_cut, R.id.toolbar_copy, R.id.toolbar_paste};
+        for (final int id : ids) {
+            final View b = inputView.findViewById(id);
+            if (b == null) continue;
+            b.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(final View v) {
+                    final android.view.inputmethod.InputConnection ic = getCurrentInputConnection();
+                    if (ic == null) return;
+                    if (id == R.id.toolbar_select_all) {
+                        ic.performContextMenuAction(android.R.id.selectAll);
+                    } else if (id == R.id.toolbar_cut) {
+                        ic.performContextMenuAction(android.R.id.cut);
+                    } else if (id == R.id.toolbar_copy) {
+                        ic.performContextMenuAction(android.R.id.copy);
+                    } else if (id == R.id.toolbar_paste) {
+                        ic.performContextMenuAction(android.R.id.paste);
+                    }
+                }
+            });
+        }
+    }
 }
