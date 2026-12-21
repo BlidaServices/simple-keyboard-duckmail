@@ -26,7 +26,20 @@ jobs:
         with:
           gradle-version: '9.6.0'
 
+      - name: Decode debug keystore
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/simple-debug.keystore"
+            echo "DEBUG_KEYSTORE=$RUNNER_TEMP/simple-debug.keystore" >> "$GITHUB_ENV"
+          fi
+
       - name: Build debug APK
+        env:
+          DEBUG_KEYSTORE_PASSWORD: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
+          DEBUG_KEY_ALIAS: ${{ secrets.DEBUG_KEY_ALIAS }}
+          DEBUG_KEY_PASSWORD: ${{ secrets.DEBUG_KEY_PASSWORD }}
         run: gradle :app:assembleDebug
 
       - name: Publish latest debug APK

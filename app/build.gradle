@@ -1,6 +1,14 @@
 apply plugin: 'com.android.application'
 
 android {
+    signingConfigs {
+        debugFixed {
+            storeFile file(System.getenv("DEBUG_KEYSTORE") ?: "${System.properties['user.home']}/.android/debug.keystore")
+            storePassword System.getenv("DEBUG_KEYSTORE_PASSWORD") ?: "android"
+            keyAlias System.getenv("DEBUG_KEY_ALIAS") ?: "androiddebugkey"
+            keyPassword System.getenv("DEBUG_KEY_PASSWORD") ?: "android"
+        }
+    }
     defaultConfig {
         applicationId "rkr.simplekeyboard.inputmethod"
         compileSdk 37
@@ -10,6 +18,9 @@ android {
         versionName "6.10"
     }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debugFixed
+        }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
