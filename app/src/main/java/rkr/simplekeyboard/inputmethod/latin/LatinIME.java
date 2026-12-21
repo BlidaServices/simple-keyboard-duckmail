@@ -947,21 +947,29 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     public void setupToolbar(final View inputView) {
         View toolbar = inputView.findViewById(R.id.keyboard_toolbar);
-        if (toolbar == null && inputView instanceof android.widget.LinearLayout) {
-            final android.widget.LinearLayout root = (android.widget.LinearLayout) inputView;
+        if (toolbar == null && inputView instanceof android.widget.FrameLayout) {
+            final android.widget.FrameLayout root = (android.widget.FrameLayout) inputView;
             final android.widget.LinearLayout row = new android.widget.LinearLayout(this);
             row.setId(R.id.keyboard_toolbar);
             row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
             row.setBackgroundColor(0x00000000);
             final int h = (int) (36 * getResources().getDisplayMetrics().density);
-            root.addView(row, 0, new android.widget.LinearLayout.LayoutParams(
-                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT, h));
+            final android.widget.FrameLayout.LayoutParams flp = new android.widget.FrameLayout.LayoutParams(
+                    android.widget.FrameLayout.LayoutParams.MATCH_PARENT, h);
+            flp.gravity = android.view.Gravity.TOP;
+            root.addView(row, flp);
             addToolbarButton(row, R.id.toolbar_select_all, getString(R.string.toolbar_select_all));
             addToolbarButton(row, R.id.toolbar_cut, getString(R.string.toolbar_cut));
             addToolbarButton(row, R.id.toolbar_copy, getString(R.string.toolbar_copy));
             addToolbarButton(row, R.id.toolbar_paste, getString(R.string.toolbar_paste));
             addToolbarButton(row, R.id.toolbar_clipboard, getString(R.string.toolbar_clipboard));
             addToolbarButton(row, R.id.toolbar_duck_mail, getString(R.string.toolbar_duck_mail));
+            // ensure keyboard has top margin
+            final View kv = root.findViewById(R.id.keyboard_view);
+            if (kv != null && kv.getLayoutParams() instanceof android.widget.FrameLayout.LayoutParams) {
+                ((android.widget.FrameLayout.LayoutParams) kv.getLayoutParams()).topMargin = h;
+                kv.requestLayout();
+            }
             toolbar = row;
         }
         if (toolbar == null) {

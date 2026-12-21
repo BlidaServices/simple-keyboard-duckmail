@@ -23,13 +23,20 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
     style="?attr/inputViewStyle">
+
+    <rkr.simplekeyboard.inputmethod.keyboard.MainKeyboardView
+        android:id="@+id/keyboard_view"
+        android:layoutDirection="ltr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp" />
 
     <LinearLayout
         android:id="@+id/keyboard_toolbar"
         android:layout_width="match_parent"
         android:layout_height="36dp"
+        android:layout_gravity="top"
         android:orientation="horizontal"
         android:background="@android:color/transparent"
         android:paddingLeft="4dp"
@@ -96,12 +103,4 @@
             android:text="@string/toolbar_duck_mail"
             android:textSize="13sp" />
     </LinearLayout>
-
-    <rkr.simplekeyboard.inputmethod.keyboard.MainKeyboardView
-        android:id="@+id/keyboard_view"
-        android:layoutDirection="ltr"
-        android:layout_gravity="bottom"
-        android:orientation="vertical"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
 </rkr.simplekeyboard.inputmethod.latin.InputView>
