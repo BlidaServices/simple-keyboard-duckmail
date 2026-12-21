@@ -29,11 +29,10 @@
     <LinearLayout
         android:id="@+id/keyboard_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="40dp"
         android:orientation="horizontal"
-        android:paddingTop="2dp"
-        android:paddingBottom="2dp"
-        android:visibility="gone">
+        android:background="#444444"
+        android:visibility="visible">
 
         <Button
             android:id="@+id/toolbar_select_all"
