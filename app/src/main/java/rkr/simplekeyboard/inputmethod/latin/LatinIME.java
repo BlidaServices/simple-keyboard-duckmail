@@ -952,8 +952,8 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             final android.widget.LinearLayout row = new android.widget.LinearLayout(this);
             row.setId(R.id.keyboard_toolbar);
             row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-            row.setBackgroundColor(0xFF333333);
-            final int h = (int) (40 * getResources().getDisplayMetrics().density);
+            row.setBackgroundColor(0x00000000);
+            final int h = (int) (36 * getResources().getDisplayMetrics().density);
             root.addView(row, 0, new android.widget.LinearLayout.LayoutParams(
                     android.widget.LinearLayout.LayoutParams.MATCH_PARENT, h));
             addToolbarButton(row, R.id.toolbar_select_all, getString(R.string.toolbar_select_all));
@@ -983,14 +983,16 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     }
 
     private void addToolbarButton(final android.widget.LinearLayout row, final int id, final String label) {
-        final android.widget.Button b = new android.widget.Button(this);
+        final android.widget.TextView b = new android.widget.TextView(this);
         b.setId(id);
         b.setText(label);
         b.setAllCaps(false);
-        b.setTextSize(12);
-        b.setMinWidth(0);
-        b.setMinimumWidth(0);
+        b.setTextSize(13);
+        b.setGravity(android.view.Gravity.CENTER);
         b.setPadding(4, 4, 4, 4);
+        final android.util.TypedValue outValue = new android.util.TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, outValue, true);
+        b.setBackgroundResource(outValue.resourceId);
         final android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(0,
                 android.widget.LinearLayout.LayoutParams.MATCH_PARENT, 1f);
         row.addView(b, lp);

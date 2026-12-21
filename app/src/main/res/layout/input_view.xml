@@ -29,82 +29,72 @@
     <LinearLayout
         android:id="@+id/keyboard_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="40dp"
+        android:layout_height="36dp"
         android:orientation="horizontal"
-        android:background="#444444"
+        android:background="@android:color/transparent"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp"
         android:visibility="visible">
 
-        <Button
+        <TextView
             android:id="@+id/toolbar_select_all"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:minWidth="0dp"
-            android:paddingLeft="2dp"
-            android:paddingRight="2dp"
+            android:gravity="center"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="@string/toolbar_select_all"
-            android:textAllCaps="false"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
-        <Button
+        <TextView
             android:id="@+id/toolbar_cut"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:minWidth="0dp"
-            android:paddingLeft="2dp"
-            android:paddingRight="2dp"
+            android:gravity="center"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="@string/toolbar_cut"
-            android:textAllCaps="false"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
-        <Button
+        <TextView
             android:id="@+id/toolbar_copy"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:minWidth="0dp"
-            android:paddingLeft="2dp"
-            android:paddingRight="2dp"
+            android:gravity="center"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="@string/toolbar_copy"
-            android:textAllCaps="false"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
-        <Button
+        <TextView
             android:id="@+id/toolbar_paste"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:minWidth="0dp"
-            android:paddingLeft="2dp"
-            android:paddingRight="2dp"
+            android:gravity="center"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="@string/toolbar_paste"
-            android:textAllCaps="false"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
-        <Button
+        <TextView
             android:id="@+id/toolbar_clipboard"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:minWidth="0dp"
-            android:paddingLeft="2dp"
-            android:paddingRight="2dp"
+            android:gravity="center"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="@string/toolbar_clipboard"
-            android:textAllCaps="false"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
-        <Button
+        <TextView
             android:id="@+id/toolbar_duck_mail"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:minWidth="0dp"
-            android:paddingLeft="2dp"
-            android:paddingRight="2dp"
+            android:gravity="center"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="@string/toolbar_duck_mail"
-            android:textAllCaps="false"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <rkr.simplekeyboard.inputmethod.keyboard.MainKeyboardView
