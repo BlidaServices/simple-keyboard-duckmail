@@ -50,8 +50,8 @@
             android:gravity="center"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="☑"
-            android:textSize="18sp"
-            android:alpha="0.85" />
+            android:textColor="#DDDDDD"
+            android:textSize="18sp" />
 
         <TextView
             android:id="@+id/toolbar_cut"
@@ -61,8 +61,8 @@
             android:gravity="center"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="✂"
-            android:textSize="18sp"
-            android:alpha="0.85" />
+            android:textColor="#DDDDDD"
+            android:textSize="18sp" />
 
         <TextView
             android:id="@+id/toolbar_copy"
@@ -72,8 +72,8 @@
             android:gravity="center"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="⧉"
-            android:textSize="18sp"
-            android:alpha="0.85" />
+            android:textColor="#DDDDDD"
+            android:textSize="18sp" />
 
         <TextView
             android:id="@+id/toolbar_paste"
@@ -83,7 +83,7 @@
             android:gravity="center"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:text="📋"
-            android:textSize="18sp"
-            android:alpha="0.85" />
+            android:textColor="#DDDDDD"
+            android:textSize="16sp" />
     </LinearLayout>
 </rkr.simplekeyboard.inputmethod.latin.InputView>
