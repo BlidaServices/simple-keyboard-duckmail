@@ -375,7 +375,6 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
 
         mKeyboardView = currentInputView.findViewById(R.id.keyboard_view);
         mKeyboardView.setKeyboardActionListener(mLatinIME);
-        mLatinIME.setupToolbar(currentInputView);
         return currentInputView;
     }
 }

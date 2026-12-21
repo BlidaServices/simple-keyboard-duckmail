@@ -52,12 +52,4 @@
         android:key="pref_delete_swipe"
         android:title="@string/delete_swipe"
         android:defaultValue="false" />
-    <EditTextPreference
-        android:key="pref_duck_mail_token"
-        android:title="@string/duck_mail_token"
-        android:summary="@string/duck_mail_token_summary"
-        android:dialogTitle="@string/duck_mail_token_dialog"
-        android:defaultValue=""
-        android:persistent="true"
-        android:inputType="textPassword" />
 </PreferenceScreen>
