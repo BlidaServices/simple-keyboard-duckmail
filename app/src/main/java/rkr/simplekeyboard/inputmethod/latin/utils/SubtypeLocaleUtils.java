@@ -58,8 +58,6 @@ public final class SubtypeLocaleUtils {
     private static final String LOCALE_GERMAN = "de";
     private static final String LOCALE_GERMAN_SWITZERLAND = "de_CH";
     private static final String LOCALE_GREEK = "el";
-    private static final String LOCALE_ENGLISH_INDIA = "en_IN";
-    private static final String LOCALE_ENGLISH_GREAT_BRITAIN = "en_GB";
     private static final String LOCALE_ENGLISH_UNITED_STATES = "en_US";
     private static final String LOCALE_ESPERANTO = "eo";
     private static final String LOCALE_SPANISH = "es";
@@ -128,7 +126,6 @@ public final class SubtypeLocaleUtils {
 
     private static final String[] sSupportedLocales = new String[] {
             LOCALE_ENGLISH_UNITED_STATES,
-            LOCALE_ENGLISH_GREAT_BRITAIN,
             LOCALE_AFRIKAANS,
             LOCALE_ARABIC,
             LOCALE_AZERBAIJANI_AZERBAIJAN,
@@ -142,7 +139,6 @@ public final class SubtypeLocaleUtils {
             LOCALE_GERMAN,
             LOCALE_GERMAN_SWITZERLAND,
             LOCALE_GREEK,
-            LOCALE_ENGLISH_INDIA,
             LOCALE_ESPERANTO,
             LOCALE_SPANISH,
             LOCALE_SPANISH_UNITED_STATES,
@@ -387,8 +383,6 @@ public final class SubtypeLocaleUtils {
             // The first subtype that is specified to be built here for each locale will be
             // considered the default.
             switch (mLocale) {
-                case LOCALE_ENGLISH_INDIA:
-                case LOCALE_ENGLISH_GREAT_BRITAIN:
                 case LOCALE_ENGLISH_UNITED_STATES:
                     addLayout(LAYOUT_AZERTY);
                     addLayout(LAYOUT_QWERTY);
