@@ -951,7 +951,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             return;
         }
         final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(this);
-        final boolean show = prefs.getBoolean("pref_show_toolbar", false);
+        final boolean show = prefs.getBoolean("pref_show_toolbar", true);
         toolbar.setVisibility(show ? View.VISIBLE : View.GONE);
 
         final int[] ids = new int[] {R.id.toolbar_select_all, R.id.toolbar_cut, R.id.toolbar_copy, R.id.toolbar_paste, R.id.toolbar_clipboard, R.id.toolbar_duck_mail};
