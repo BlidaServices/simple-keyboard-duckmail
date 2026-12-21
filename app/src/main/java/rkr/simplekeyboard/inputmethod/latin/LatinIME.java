@@ -946,7 +946,24 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     }
 
     public void setupToolbar(final View inputView) {
-        final View toolbar = inputView.findViewById(R.id.keyboard_toolbar);
+        View toolbar = inputView.findViewById(R.id.keyboard_toolbar);
+        if (toolbar == null && inputView instanceof android.widget.LinearLayout) {
+            final android.widget.LinearLayout root = (android.widget.LinearLayout) inputView;
+            final android.widget.LinearLayout row = new android.widget.LinearLayout(this);
+            row.setId(R.id.keyboard_toolbar);
+            row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            row.setBackgroundColor(0xFF333333);
+            final int h = (int) (40 * getResources().getDisplayMetrics().density);
+            root.addView(row, 0, new android.widget.LinearLayout.LayoutParams(
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT, h));
+            addToolbarButton(row, R.id.toolbar_select_all, getString(R.string.toolbar_select_all));
+            addToolbarButton(row, R.id.toolbar_cut, getString(R.string.toolbar_cut));
+            addToolbarButton(row, R.id.toolbar_copy, getString(R.string.toolbar_copy));
+            addToolbarButton(row, R.id.toolbar_paste, getString(R.string.toolbar_paste));
+            addToolbarButton(row, R.id.toolbar_clipboard, getString(R.string.toolbar_clipboard));
+            addToolbarButton(row, R.id.toolbar_duck_mail, getString(R.string.toolbar_duck_mail));
+            toolbar = row;
+        }
         if (toolbar == null) {
             return;
         }
@@ -963,6 +980,20 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
                 }
             });
         }
+    }
+
+    private void addToolbarButton(final android.widget.LinearLayout row, final int id, final String label) {
+        final android.widget.Button b = new android.widget.Button(this);
+        b.setId(id);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setTextSize(12);
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
+        b.setPadding(4, 4, 4, 4);
+        final android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(0,
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT, 1f);
+        row.addView(b, lp);
     }
 
     private void onToolbarButtonClick(final int id) {
